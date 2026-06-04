@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Systec & Solutions — HMI Product Catalog</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-mark">S&amp;S</span>
+      <div>
+        <div class="logo-title">Systec &amp; Solutions</div>
+        <div class="logo-sub">Life Science Ready®</div>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#products" class="nav-link">Products</a></li>
+      <li><a href="#compare" class="nav-link">Compare</a></li>
+      <li><a href="#versions" class="nav-link">Versions</a></li>
+      <li><a href="#inquiry" class="nav-link nav-cta">Get Quote</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">GMP-IT Hardware · Made in Germany</div>
+    <h1>HMI Systems for<br><span class="hero-accent">Life Sciences</span></h1>
+    <p class="hero-desc">Best-in-class cleanroom HMI solutions for pharmaceutical, food, and cosmetics industries. IP65/IP67 · Stainless Steel · PAS-X Ready</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">Explore Products</a>
+      <a href="#compare" class="btn btn-outline">Compare Specs</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">40+</span><span class="stat-l">Countries</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-n">7"–55"</span><span class="stat-l">Display range</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-n">IP65/67</span><span class="stat-l">Protection class</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS GRID -->
+<section id="products" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Product Line</div>
+      <h2>HMI Systems Overview</h2>
+      <p>Select a product family to explore specifications</p>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab active" data-filter="all">All Products</button>
+      <button class="tab" data-filter="wave">WAVE</button>
+      <button class="tab" data-filter="pilot">PILOT</button>
+      <button class="tab" data-filter="control">CONTROL</button>
+      <button class="tab" data-filter="modi">MODI</button>
+      <button class="tab" data-filter="tablet">Tablet</button>
+      <button class="tab" data-filter="ex">EX Solutions</button>
+    </div>
+
+    <!-- Product cards -->
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+</section>
+
+<!-- COMPARE TABLE -->
+<section id="compare" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Specifications</div>
+      <h2>Full Specification Table</h2>
+      <p>Compare all HMI models side by side</p>
+    </div>
+    <div class="compare-filters">
+      <input type="text" id="searchInput" placeholder="Search model or spec..." class="search-input">
+      <select id="familyFilter" class="select-input">
+        <option value="all">All Families</option>
+        <option value="wave">WAVE</option>
+        <option value="pilot">PILOT</option>
+        <option value="control">CONTROL</option>
+        <option value="modi">MODI</option>
+        <option value="tablet">Tablet</option>
+        <option value="ex">EX Solutions</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="specTable">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Family</th>
+            <th>Screen</th>
+            <th>Resolution</th>
+            <th>IP Rating</th>
+            <th>Housing</th>
+            <th>CPU (Allround)</th>
+            <th>OS</th>
+            <th>Key Use</th>
+          </tr>
+        </thead>
+        <tbody id="specTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARD VERSIONS -->
+<section id="versions" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Hardware Packages</div>
+      <h2>Standard Versions</h2>
+      <p>Pre-configured packages for WAVE · PILOT · CONTROL</p>
+    </div>
+    <div class="versions-grid" id="versionsGrid"></div>
+  </div>
+</section>
+
+<!-- INQUIRY FORM -->
+<section id="inquiry" class="section section-dark">
+  <div class="container">
+    <div class="section-head light">
+      <div class="section-tag light">Contact</div>
+      <h2>Request a Quote</h2>
+      <p>Responses saved to Google Sheets — our team will contact you within 24h</p>
+    </div>
+    <form id="inquiryForm" class="inquiry-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Company *</label>
+          <input type="text" name="company" placeholder="Company name" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" name="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="+66 xx xxx xxxx">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Country</label>
+          <select name="country">
+            <option value="">Select country</option>
+            <option>Thailand</option><option>Singapore</option><option>Malaysia</option>
+            <option>Indonesia</option><option>Vietnam</option><option>Philippines</option>
+            <option>India</option><option>Japan</option><option>South Korea</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Product Interest *</label>
+          <select name="product" required>
+            <option value="">Select product</option>
+            <option>WAVE (21.5")</option><option>WAVE (24")</option>
+            <option>WAVE (27")</option><option>WAVE (32")</option><option>WAVE (55")</option>
+            <option>PILOT 318 (18.5")</option><option>PILOT 324 (23.8")</option>
+            <option>CONTROL (17.3")</option><option>CONTROL (21.5")</option>
+            <option>CONTROL (24")</option><option>CONTROL (32")</option>
+            <option>MODI (7")</option><option>MODI (10.1")</option>
+            <option>Cleanroom Tablet</option><option>EX Solutions</option>
+            <option>Multiple / Unsure</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Application / Message *</label>
+        <textarea name="message" rows="4" placeholder="Describe your application, quantity, timeline..." required></textarea>
+      </div>
+      <div class="form-group full checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" name="consent" required>
+          I agree to be contacted regarding this inquiry
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+          <span id="submitText">Send Inquiry</span>
+          <span id="submitSpinner" class="spinner hidden"></span>
+        </button>
+        <span id="formMsg" class="form-msg"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Systec &amp; Solutions GmbH</div>
+        <p class="footer-addr">Wilhelm-Schickard-Str. 9<br>76131 Karlsruhe, Germany<br>+49 721 66351 0</p>
+      </div>
+      <div>
+        <div class="footer-title">Products</div>
+        <ul class="footer-links">
+          <li><a href="#products">WAVE HMI</a></li>
+          <li><a href="#products">PILOT HMI</a></li>
+          <li><a href="#products">CONTROL Panel</a></li>
+          <li><a href="#products">MODI IoT</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Resources</div>
+        <ul class="footer-links">
+          <li><a href="https://www.systec-solutions.com/en" target="_blank">Official Website</a></li>
+          <li><a href="https://crm.systec-solutions.com/catalog-en" target="_blank">Product Catalog PDF</a></li>
+          <li><a href="https://www.systec-solutions.com/en/configurator" target="_blank">3D Configurator</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Certifications</div>
+        <div class="cert-badges">
+          <span class="cert">IP65 / IP67</span>
+          <span class="cert">GMP</span>
+          <span class="cert">PAS-X Ready</span>
+          <span class="cert">IGEL Ready</span>
+          <span class="cert">ATEX Zone 2</span>
+          <span class="cert">UL Certified</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Systec &amp; Solutions GmbH · All rights reserved</span>
+      <span>WAVE® PILOT® MODI® TROLLEY® Life Science Ready® are registered trademarks</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

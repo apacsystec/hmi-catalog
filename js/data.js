@@ -1,3 +1,31 @@
+// ─── IMAGE URLS (from systec-solutions.com) ─────────────────────────────────
+const FAMILY_IMAGES = {
+  wave:    "https://www.systec-solutions.com/fileadmin/_processed_/9/7/csm_header-hmi-systeme_16e543ba93.jpg",
+  pilot:   "https://www.systec-solutions.com/fileadmin/_processed_/2/7/csm_202409_PILOT_3rd_Gen_Profil_links_3f662d0316.png",
+  control: "https://www.systec-solutions.com/fileadmin/_processed_/0/5/csm_raum-ohne-geraete-neu_ea1bf1db63.jpg",
+  modi:    "https://www.systec-solutions.com/fileadmin/_processed_/7/0/csm_hmi-modi-107_b53eae325a.jpg",
+  tablet:  "https://www.systec-solutions.com/fileadmin/_processed_/9/6/csm_raum-ohne-geraete-neu_b2c746ed74.jpg",
+  ex:      "https://www.systec-solutions.com/fileadmin/_processed_/a/a/csm_202409_PILOT_Rueckseite_Typenschild_6cb27710ea.png"
+};
+
+const MODEL_IMAGES = {
+  wave221: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
+  wave224: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
+  wave227: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
+  wave232: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
+  wave255: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
+  pilot318: "https://www.systec-solutions.com/fileadmin/_processed_/2/7/csm_202409_PILOT_3rd_Gen_Profil_links_3f662d0316.png",
+  pilot324: "https://www.systec-solutions.com/fileadmin/_processed_/6/b/csm_Pilot_324_d05bd6f3f6.png",
+  ctrl317: "https://www.systec-solutions.com/fileadmin/_processed_/1/3/csm_control-dritte-gen_0f0a46d9ba.jpg",
+  ctrl321: "https://www.systec-solutions.com/fileadmin/_processed_/1/3/csm_control-dritte-gen_0f0a46d9ba.jpg",
+  ctrl324: "https://www.systec-solutions.com/fileadmin/_processed_/1/3/csm_control-dritte-gen_0f0a46d9ba.jpg",
+  ctrl332: "https://www.systec-solutions.com/fileadmin/_processed_/1/3/csm_control-dritte-gen_0f0a46d9ba.jpg",
+  modi107: "https://www.systec-solutions.com/fileadmin/_processed_/7/0/csm_hmi-modi-107_b53eae325a.jpg",
+  modi110: "https://www.systec-solutions.com/fileadmin/_processed_/e/b/csm_hmi-modi-110_17bae7d5ad.jpg",
+  tablet:  "https://www.systec-solutions.com/fileadmin/_processed_/9/6/csm_raum-ohne-geraete-neu_b2c746ed74.jpg",
+  ex:      "https://www.systec-solutions.com/fileadmin/_processed_/2/7/csm_202409_PILOT_3rd_Gen_Profil_links_3f662d0316.png"
+};
+
 // ─── PRODUCT DATA ──────────────────────────────────────────────────────────
 const PRODUCTS = [
   // ── WAVE ──────────────────────────────────────────────────────────────────

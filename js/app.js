@@ -36,43 +36,69 @@ function initNav() {
   });
 }
 
-// ─── PRODUCT CARDS ──────────────────────────────────────────────────────────
+// ─── PRODUCT CARDS — FAMILY GROUPED WITH HERO IMAGE ─────────────────────────
 function renderCards(filter) {
-  const grid = document.getElementById("cardsGrid");
-  const data = filter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.family === filter);
+  const container = document.getElementById("productsContainer");
+  const families = filter === "all"
+    ? ["wave","pilot","control","modi","tablet","ex"]
+    : [filter];
 
-  grid.innerHTML = data.map(p => {
-    const meta = FAMILY_META[p.family];
-    const badge = p.badge ? `<span class="card-badge" style="background:${meta.color}">${p.badge}</span>` : "";
-    const featureTags = p.features.slice(0, 3).map(f =>
-      `<span class="feature-tag">${f}</span>`
-    ).join("");
-    const osBadges = p.os.slice(0, 2).map(o =>
-      `<span class="os-tag">${o}</span>`
-    ).join("");
+  container.innerHTML = families.map((fam, fi) => {
+    const meta = FAMILY_META[fam];
+    const products = PRODUCTS.filter(p => p.family === fam);
+    if (!products.length) return "";
+
+    const heroImg = FAMILY_IMAGES[fam] || "";
+    const divider = fi > 0 ? '<hr class="family-divider">' : "";
+
+    const cards = products.map(p => {
+      const imgSrc = MODEL_IMAGES[p.id] || FAMILY_IMAGES[p.family] || "";
+      const imgBlock = imgSrc
+        ? `<div class="card-img-wrap"><img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=card-img-placeholder>🖥</div>'"></div>`
+        : `<div class="card-img-wrap"><div class="card-img-placeholder">🖥</div></div>`;
+      const badge = p.badge ? `<span class="card-badge" style="background:${meta.color}">${p.badge}</span>` : "";
+      const featureTags = p.features.slice(0,3).map(f => `<span class="feature-tag">${f}</span>`).join("");
+      const osBadges = p.os.slice(0,2).map(o => `<span class="os-tag">${o}</span>`).join("");
+      return `
+      <div class="product-card" data-family="${p.family}">
+        ${imgBlock}
+        <div class="card-header" style="border-left:3px solid ${meta.color}">
+          <div class="card-family" style="color:${meta.color}">${meta.label}</div>
+          <div class="card-name">${p.name} ${badge}</div>
+          <div class="card-tagline">${p.tagline}</div>
+        </div>
+        <div class="card-body">
+          <div class="card-specs">
+            <div class="spec-row"><span class="spec-k">Screen</span><span class="spec-v">${p.screen}</span></div>
+            <div class="spec-row"><span class="spec-k">Resolution</span><span class="spec-v">${p.resolution}</span></div>
+            <div class="spec-row"><span class="spec-k">IP Rating</span><span class="spec-v spec-ip">${p.ip}</span></div>
+            <div class="spec-row"><span class="spec-k">Housing</span><span class="spec-v">${p.housing.split("·")[0].trim()}</span></div>
+          </div>
+          <div class="card-features">${featureTags}</div>
+          <div class="card-os">${osBadges}</div>
+          <div class="card-use">📌 ${p.use}</div>
+        </div>
+        <div class="card-footer">
+          <a href="${p.url}" target="_blank" class="btn-card-link">View Datasheet ↗</a>
+        </div>
+      </div>`;
+    }).join("");
 
     return `
-    <div class="product-card" data-family="${p.family}">
-      <div class="card-header" style="background:${meta.bg}; border-left:4px solid ${meta.color}">
-        <div class="card-family" style="color:${meta.color}">${meta.label}</div>
-        <div class="card-name">${p.name} ${badge}</div>
-        <div class="card-tagline">${p.tagline}</div>
-      </div>
-      <div class="card-body">
-        <div class="card-specs">
-          <div class="spec-row"><span class="spec-k">Screen</span><span class="spec-v">${p.screen}</span></div>
-          <div class="spec-row"><span class="spec-k">Resolution</span><span class="spec-v">${p.resolution}</span></div>
-          <div class="spec-row"><span class="spec-k">IP Rating</span><span class="spec-v spec-ip">${p.ip}</span></div>
-          <div class="spec-row"><span class="spec-k">Housing</span><span class="spec-v">${p.housing.split("·")[0]}</span></div>
+    ${divider}
+    <div class="family-section" id="family-${fam}">
+      <div class="family-hero">
+        <img src="${heroImg}" alt="${meta.label} HMI Systems" loading="lazy"
+             onerror="this.style.display='none'">
+        <div class="family-hero-overlay">
+          <div class="family-hero-text">
+            <div class="family-hero-label" style="color:${meta.color}">${meta.label}</div>
+            <div class="family-hero-name">${meta.label} Series</div>
+            <div class="family-hero-desc">${meta.desc}</div>
+          </div>
         </div>
-        <div class="card-features">${featureTags}</div>
-        <div class="card-os">${osBadges}</div>
-        <div class="card-use">📌 ${p.use}</div>
       </div>
-      <div class="card-footer">
-        <a href="${p.url}" target="_blank" class="btn-card-link">View Datasheet ↗</a>
-        <button class="btn-card-quote" >Get Quote</button>
-      </div>
+      <div class="cards-grid">${cards}</div>
     </div>`;
   }).join("");
 }

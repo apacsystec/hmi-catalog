@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initNav();
   initFilters();
   initSearch();
-  initForm();
+
 });
 
 // ─── NAVBAR ─────────────────────────────────────────────────────────────────
@@ -71,7 +71,7 @@ function renderCards(filter) {
       </div>
       <div class="card-footer">
         <a href="${p.url}" target="_blank" class="btn-card-link">View Datasheet ↗</a>
-        <button class="btn-card-quote" onclick="prefillInquiry('${p.name}')">Get Quote</button>
+        <button class="btn-card-quote" >Get Quote</button>
       </div>
     </div>`;
   }).join("");
@@ -181,63 +181,6 @@ function prefillInquiry(productName) {
   document.getElementById("inquiry").scrollIntoView({ behavior: "smooth" });
 }
 
-// ─── INQUIRY FORM ────────────────────────────────────────────────────────────
-function initForm() {
-  document.getElementById("inquiryForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const form = e.target;
-    const btn = document.getElementById("submitBtn");
-    const txt = document.getElementById("submitText");
-    const spinner = document.getElementById("submitSpinner");
-    const msg = document.getElementById("formMsg");
-
-    // Validate
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    // UI: loading state
-    btn.disabled = true;
-    txt.textContent = "Sending...";
-    spinner.classList.remove("hidden");
-    msg.textContent = "";
-    msg.className = "form-msg";
-
-    const payload = {
-      name: form.name.value,
-      company: form.company.value,
-      email: form.email.value,
-      phone: form.phone.value,
-      country: form.country.value,
-      product: form.product.value,
-      message: form.message.value,
-      timestamp: new Date().toISOString(),
-      source: window.location.href
-    };
-
-    try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      // no-cors means we can't read response, assume success
-      msg.textContent = "✓ Inquiry sent successfully! We'll contact you within 24 hours.";
-      msg.className = "form-msg success";
-      form.reset();
-    } catch (err) {
-      msg.textContent = "⚠ Unable to send. Please email us directly at talk@systec-solutions.com";
-      msg.className = "form-msg error";
-    } finally {
-      btn.disabled = false;
-      txt.textContent = "Send Inquiry";
-      spinner.classList.add("hidden");
-    }
-  });
-}
-
 // ─── SMOOTH SCROLL ───────────────────────────────────────────────────────────
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener("click", e => {
@@ -248,3 +191,26 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     }
   });
 });
+
+// ─── HERO CARDS ──────────────────────────────────────────────────────────────
+function renderHeroCards() {
+  const featured = ["wave221", "pilot324", "control321", "modi110"];
+  const container = document.getElementById("heroCards");
+  if (!container) return;
+  container.innerHTML = featured.map(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return "";
+    const meta = FAMILY_META[p.family];
+    return `
+    <div class="hero-card">
+      <div class="hero-card-accent" style="background:${meta.color}"></div>
+      <div class="hero-card-info">
+        <div class="hero-card-name">${p.name} <span style="font-size:.75rem;font-weight:500;color:#999">${p.screen}</span></div>
+        <div class="hero-card-desc">${p.tagline}</div>
+      </div>
+      <div class="hero-card-ip">${p.ip}</div>
+    </div>`;
+  }).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => { renderHeroCards(); });

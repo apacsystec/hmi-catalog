@@ -36,7 +36,7 @@ function initNav() {
   });
 }
 
-// ─── PRODUCT CARDS — FAMILY GROUPED WITH HERO IMAGE ─────────────────────────
+// ─── PRODUCT CARDS — FAMILY GROUPED, LOCAL IMAGES CROPPED ───────────────────
 function renderCards(filter) {
   const container = document.getElementById("productsContainer");
   const families = filter === "all"
@@ -47,18 +47,18 @@ function renderCards(filter) {
     const meta = FAMILY_META[fam];
     const products = PRODUCTS.filter(p => p.family === fam);
     if (!products.length) return "";
-
-    const heroImg = FAMILY_IMAGES[fam] || "";
     const divider = fi > 0 ? '<hr class="family-divider">' : "";
 
     const cards = products.map(p => {
-      const imgSrc = MODEL_IMAGES[p.id] || FAMILY_IMAGES[p.family] || "";
-      const imgBlock = imgSrc
-        ? `<div class="card-img-wrap"><img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=card-img-placeholder>🖥</div>'"></div>`
+      const imgData = MODEL_IMAGES[p.id] || FAMILY_IMAGES[p.family];
+      const imgBlock = imgData
+        ? `<div class="card-img-wrap"><div class="card-img-bg" style="background-image:url('${imgData.src}');background-size:${imgData.size};background-position:${imgData.pos}"></div></div>`
         : `<div class="card-img-wrap"><div class="card-img-placeholder">🖥</div></div>`;
+
       const badge = p.badge ? `<span class="card-badge" style="background:${meta.color}">${p.badge}</span>` : "";
       const featureTags = p.features.slice(0,3).map(f => `<span class="feature-tag">${f}</span>`).join("");
       const osBadges = p.os.slice(0,2).map(o => `<span class="os-tag">${o}</span>`).join("");
+
       return `
       <div class="product-card" data-family="${p.family}">
         ${imgBlock}
@@ -87,16 +87,9 @@ function renderCards(filter) {
     return `
     ${divider}
     <div class="family-section" id="family-${fam}">
-      <div class="family-hero">
-        <img src="${heroImg}" alt="${meta.label} HMI Systems" loading="lazy"
-             onerror="this.style.display='none'">
-        <div class="family-hero-overlay">
-          <div class="family-hero-text">
-            <div class="family-hero-label" style="color:${meta.color}">${meta.label}</div>
-            <div class="family-hero-name">${meta.label} Series</div>
-            <div class="family-hero-desc">${meta.desc}</div>
-          </div>
-        </div>
+      <div class="family-label" style="border-left:4px solid ${meta.color}">
+        <span class="family-label-name" style="color:${meta.color}">${meta.label}</span>
+        <span class="family-label-desc">${meta.desc}</span>
       </div>
       <div class="cards-grid">${cards}</div>
     </div>`;

@@ -1,29 +1,34 @@
-// ─── IMAGE URLS (from systec-solutions.com) ─────────────────────────────────
+// ─── LOCAL IMAGES + CROP POSITIONS ──────────────────────────────────────────
+// hmi-overview.png: 933x522
+//   Row1 (4 cols): WAVE, PILOT, CONTROL, MODI  → bgSize 400% 210%
+//   Row2 (3 cols): TABLET, EX, LSL             → bgSize 300% 210%
+// modi-display.png: dedicated MODI display
+
 const FAMILY_IMAGES = {
-  wave:    "https://www.systec-solutions.com/fileadmin/_processed_/9/7/csm_header-hmi-systeme_16e543ba93.jpg",
-  pilot:   "https://www.systec-solutions.com/fileadmin/_processed_/2/7/csm_202409_PILOT_3rd_Gen_Profil_links_3f662d0316.png",
-  control: "https://www.systec-solutions.com/fileadmin/_processed_/0/5/csm_raum-ohne-geraete-neu_ea1bf1db63.jpg",
-  modi:    "https://www.systec-solutions.com/fileadmin/_processed_/7/0/csm_hmi-modi-107_b53eae325a.jpg",
-  tablet:  "https://www.systec-solutions.com/fileadmin/_processed_/9/6/csm_raum-ohne-geraete-neu_b2c746ed74.jpg",
-  ex:      "https://www.systec-solutions.com/fileadmin/_processed_/a/a/csm_202409_PILOT_Rueckseite_Typenschild_6cb27710ea.png"
+  wave:    { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
+  pilot:   { src: "assets/hmi-overview.png", size: "400% 210%", pos: "33.3% 0%" },
+  control: { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
+  modi:    { src: "assets/modi-display.png", size: "cover",     pos: "center center" },
+  tablet:  { src: "assets/hmi-overview.png", size: "300% 210%", pos: "0% 100%" },
+  ex:      { src: "assets/hmi-overview.png", size: "300% 210%", pos: "50% 100%" }
 };
 
 const MODEL_IMAGES = {
-  wave221: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
-  wave224: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
-  wave227: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
-  wave232: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
-  wave255: "https://www.systec-solutions.com/fileadmin/_processed_/f/4/csm_hmi-wave-221_d61dae7bad.jpg",
-  pilot318: "https://www.systec-solutions.com/fileadmin/_processed_/2/7/csm_202409_PILOT_3rd_Gen_Profil_links_3f662d0316.png",
-  pilot324: "https://www.systec-solutions.com/fileadmin/_processed_/6/b/csm_Pilot_324_d05bd6f3f6.png",
-  ctrl317: "https://www.systec-solutions.com/fileadmin/_processed_/1/3/csm_control-dritte-gen_0f0a46d9ba.jpg",
-  ctrl321: "https://www.systec-solutions.com/fileadmin/_processed_/1/3/csm_control-dritte-gen_0f0a46d9ba.jpg",
-  ctrl324: "https://www.systec-solutions.com/fileadmin/_processed_/1/3/csm_control-dritte-gen_0f0a46d9ba.jpg",
-  ctrl332: "https://www.systec-solutions.com/fileadmin/_processed_/1/3/csm_control-dritte-gen_0f0a46d9ba.jpg",
-  modi107: "https://www.systec-solutions.com/fileadmin/_processed_/7/0/csm_hmi-modi-107_b53eae325a.jpg",
-  modi110: "https://www.systec-solutions.com/fileadmin/_processed_/e/b/csm_hmi-modi-110_17bae7d5ad.jpg",
-  tablet:  "https://www.systec-solutions.com/fileadmin/_processed_/9/6/csm_raum-ohne-geraete-neu_b2c746ed74.jpg",
-  ex:      "https://www.systec-solutions.com/fileadmin/_processed_/2/7/csm_202409_PILOT_3rd_Gen_Profil_links_3f662d0316.png"
+  wave221:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
+  wave224:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
+  wave227:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
+  wave232:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
+  wave255:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
+  pilot318: { src: "assets/hmi-overview.png", size: "400% 210%", pos: "33.3% 0%" },
+  pilot324: { src: "assets/hmi-overview.png", size: "400% 210%", pos: "33.3% 0%" },
+  ctrl317:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
+  ctrl321:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
+  ctrl324:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
+  ctrl332:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
+  modi107:  { src: "assets/modi-display.png", size: "cover",     pos: "center center" },
+  modi110:  { src: "assets/modi-display.png", size: "cover",     pos: "center center" },
+  tablet:   { src: "assets/hmi-overview.png", size: "300% 210%", pos: "0% 100%" },
+  ex:       { src: "assets/hmi-overview.png", size: "300% 210%", pos: "50% 100%" }
 };
 
 // ─── PRODUCT DATA ──────────────────────────────────────────────────────────

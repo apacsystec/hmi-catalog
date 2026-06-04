@@ -52,7 +52,7 @@ function renderCards(filter) {
     const cards = products.map(p => {
       const imgData = MODEL_IMAGES[p.id] || FAMILY_IMAGES[p.family];
       const imgBlock = imgData
-        ? `<div class="card-img-wrap"><div class="card-img-bg" style="background-image:url('${imgData.src}');background-size:${imgData.size};background-position:${imgData.pos}"></div></div>`
+        ? `<div class="card-img-wrap"><img src="${imgData.src}" alt="${p.name}" loading="lazy"></div>`
         : `<div class="card-img-wrap"><div class="card-img-placeholder">🖥</div></div>`;
 
       const badge = p.badge ? `<span class="card-badge" style="background:${meta.color}">${p.badge}</span>` : "";

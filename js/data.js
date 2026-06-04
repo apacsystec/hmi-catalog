@@ -1,34 +1,29 @@
-// ─── LOCAL IMAGES + CROP POSITIONS ──────────────────────────────────────────
-// hmi-overview.png: 933x522
-//   Row1 (4 cols): WAVE, PILOT, CONTROL, MODI  → bgSize 400% 210%
-//   Row2 (3 cols): TABLET, EX, LSL             → bgSize 300% 210%
-// modi-display.png: dedicated MODI display
-
+// ─── LOCAL IMAGES — dedicated per family, preserve aspect ratio ──────────────
 const FAMILY_IMAGES = {
-  wave:    { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
-  pilot:   { src: "assets/hmi-overview.png", size: "400% 210%", pos: "33.3% 0%" },
-  control: { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
-  modi:    { src: "assets/modi-display.png", size: "cover",     pos: "center center" },
-  tablet:  { src: "assets/hmi-overview.png", size: "300% 210%", pos: "0% 100%" },
-  ex:      { src: "assets/hmi-overview.png", size: "300% 210%", pos: "50% 100%" }
+  wave:    { src: "assets/wave.png" },
+  pilot:   { src: "assets/pilot.png" },
+  control: { src: "assets/control.png" },
+  modi:    { src: "assets/modi.png" },
+  tablet:  { src: "assets/tablet.png" },
+  ex:      { src: "assets/pilot.png" }   // reuse pilot (similar form factor)
 };
 
 const MODEL_IMAGES = {
-  wave221:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
-  wave224:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
-  wave227:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
-  wave232:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
-  wave255:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "0% 0%" },
-  pilot318: { src: "assets/hmi-overview.png", size: "400% 210%", pos: "33.3% 0%" },
-  pilot324: { src: "assets/hmi-overview.png", size: "400% 210%", pos: "33.3% 0%" },
-  ctrl317:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
-  ctrl321:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
-  ctrl324:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
-  ctrl332:  { src: "assets/hmi-overview.png", size: "400% 210%", pos: "66.6% 0%" },
-  modi107:  { src: "assets/modi-display.png", size: "cover",     pos: "center center" },
-  modi110:  { src: "assets/modi-display.png", size: "cover",     pos: "center center" },
-  tablet:   { src: "assets/hmi-overview.png", size: "300% 210%", pos: "0% 100%" },
-  ex:       { src: "assets/hmi-overview.png", size: "300% 210%", pos: "50% 100%" }
+  wave221:  { src: "assets/wave.png" },
+  wave224:  { src: "assets/wave.png" },
+  wave227:  { src: "assets/wave.png" },
+  wave232:  { src: "assets/wave.png" },
+  wave255:  { src: "assets/wave.png" },
+  pilot318: { src: "assets/pilot.png" },
+  pilot324: { src: "assets/pilot.png" },
+  ctrl317:  { src: "assets/control.png" },
+  ctrl321:  { src: "assets/control.png" },
+  ctrl324:  { src: "assets/control.png" },
+  ctrl332:  { src: "assets/control.png" },
+  modi107:  { src: "assets/modi.png" },
+  modi110:  { src: "assets/modi.png" },
+  tablet:   { src: "assets/tablet.png" },
+  ex:       { src: "assets/pilot.png" }
 };
 
 // ─── PRODUCT DATA ──────────────────────────────────────────────────────────
